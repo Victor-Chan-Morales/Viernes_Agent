@@ -2,10 +2,19 @@ import sys
 
 from agente import crear_cliente, crear_chat, enviar_mensaje, enviar_mensaje_con_archivo
 from instrucciones import NOMBRE_AGENTE
+from mensajes import mostrar_mensaje_bienvenida
+
+
+def mostrar_ayuda() -> None:
+    print("Comandos disponibles:")
+    print("  /archivo <ruta> <pregunta>  -> analiza un archivo adjunto")
+    print("  /ayuda                      -> muestra esta ayuda")
+    print("  salir / exit / quit        -> termina el agente")
 
 
 def iniciar() -> None:
     print(f"=== {NOMBRE_AGENTE} — agente de apoyo para desarrollo de software ===")
+    print(mostrar_mensaje_bienvenida(NOMBRE_AGENTE))
     print("Escribe tu caso, pega codigo, o pide casos de prueba.")
     print("Para adjuntar un documento (PDF, imagen, txt): /archivo <ruta> <tu pregunta>")
     print("Ejemplo: /archivo C:\\casos\\enunciado.pdf Analiza los requisitos de este caso")
@@ -31,6 +40,11 @@ def iniciar() -> None:
         if mensaje.lower() in {"salir", "exit", "quit"}:
             print("Saliendo del agente. ¡Éxitos en el parcial!")
             break
+
+        if mensaje.startswith("/ayuda"):
+            mostrar_ayuda()
+            print()
+            continue
 
         if not mensaje:
             print(f"{NOMBRE_AGENTE}: Escribe algo antes de enviar (mensaje vacio).\n")
